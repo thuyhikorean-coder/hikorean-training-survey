@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo Sát Sau Đào Tạo - Hikorean 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glass"></div>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="logo-icon">H</div>
+                <div class="logo-text">Hikorean</div>
+            </div>
+            <h1>KHẢO SÁT SAU ĐÀO TẠO</h1>
+            <p class="subtitle italic">"HIKOREAN 2026 - CHỦ ĐỘNG ĐỂ DẪN ĐẦU"</p>
+
+            <div class="user-info-form">
+                <div class="input-group">
+                    <label for="user-name">Họ và Tên</label>
+                    <input type="text" id="user-name" placeholder="Nhập tên của bạn..." required>
+                </div>
+                <div class="input-group">
+                    <label for="user-dept">Phòng ban</label>
+                    <select id="user-dept" required>
+                        <option value="" disabled selected>Chọn phòng ban...</option>
+                        <option value="Sale">Sale</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Giáo viên">Giáo viên</option>
+                        <option value="Admin/Trợ lý/Kế toán">Admin/Trợ lý/Kế toán</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <p><i class="fas fa-tasks"></i> 12 Câu hỏi củng cố tư duy</p>
+                <p><i class="fas fa-award"></i> Ưu tiên: Sự chủ động & Giải pháp</p>
+            </div>
+            <button id="start-btn" class="btn btn-primary">Bắt Đầu <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="question-count">
+                    Câu hỏi <span id="current-question-num">1</span>/12
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="difficulty-badge" id="difficulty">Mức độ: Khó</div>
+                <h2 id="question-text">Câu hỏi sẽ hiện ở đây?</h2>
+                <div class="options-grid" id="options-container">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+
+            <div id="feedback-container" class="feedback-container hidden">
+                <div class="feedback-header">
+                    <i id="feedback-icon" class=""></i>
+                    <span id="feedback-title"></span>
+                </div>
+                <div class="explanation" id="explanation-text">
+                    Giải thích chi tiết sẽ hiện ở đây để hỗ trợ nhân sự hiểu rõ hơn về tư duy chủ động.
+                </div>
+                <button id="next-btn" class="btn btn-success">Tiếp Theo <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-card">
+                <div class="trophy-icon">🏆</div>
+                <h2 id="result-user-name">Họ Tên Nhân Viên</h2>
+                <p class="result-dept" id="result-user-dept">Phòng Ban</p>
+                <div class="score-display">
+                    <span id="final-score">0</span>/12
+                </div>
+                <p id="result-message">Tuyệt vời! Bạn đã hoàn thành bài khảo sát.</p>
+                <div class="result-actions">
+                    <button id="restart-btn" class="btn btn-outline">Làm Lại <i class="fas fa-redo"></i></button>
+                    <button id="copy-btn" class="btn btn-outline">Sao Chép Kết Quả <i class="fas fa-copy"></i></button>
+                    <button id="finish-btn" class="btn btn-primary" onclick="window.location.reload()">Trang Chủ <i
+                            class="fas fa-home"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
